@@ -1,4 +1,4 @@
-# Whisperspace Final
+# Whisperspace 
 
 Whisperspace Final combines your separate frontend and backend into one deployable Node.js app. The frontend lives in `public/`, the API lives in `src/`, and Express serves both from a single repo.
 
