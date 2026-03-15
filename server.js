@@ -11,6 +11,24 @@ const app = express();
 const port = Number(process.env.PORT) || 5000;
 const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/whisperspace";
 const corsOrigin = process.env.CORS_ORIGIN;
+const mongooseCache = global.__mongooseCache || { connection: null, promise: null };
+
+global.__mongooseCache = mongooseCache;
+
+async function connectToDatabase() {
+  if (mongooseCache.connection) {
+    return mongooseCache.connection;
+  }
+
+  if (!mongooseCache.promise) {
+    mongooseCache.promise = mongoose.connect(mongoUri, {
+      serverSelectionTimeoutMS: 5000,
+    });
+  }
+
+  mongooseCache.connection = await mongooseCache.promise;
+  return mongooseCache.connection;
+}
 
 app.use(
   cors(
@@ -25,13 +43,28 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, service: "whisperspace", timestamp: new Date().toISOString() });
+  res.json({
+    ok: true,
+    service: "whisperspace",
+    databaseConfigured: Boolean(process.env.MONGODB_URI),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.use("/api/whispers", async (_req, res, next) => {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (error) {
+    console.error("Failed to connect to MongoDB:", error.message);
+    res.status(500).json({ error: "Database connection failed" });
+  }
 });
 
 app.use("/api/whispers", whisperRoutes);
 
 app.get("/whispers", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "whispers.html"));
+  res.sendFile(path.join(__dirname, "public", "whispers", "index.html"));
 });
 
 app.use((req, res) => {
@@ -44,9 +77,7 @@ app.use((req, res) => {
 
 async function start() {
   try {
-    await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 5000,
-    });
+    await connectToDatabase();
     app.listen(port, () => {
       console.log(`Whisperspace listening on http://localhost:${port}`);
     });
@@ -56,4 +87,8 @@ async function start() {
   }
 }
 
-start();
+module.exports = app;
+
+if (require.main === module) {
+  start();
+}

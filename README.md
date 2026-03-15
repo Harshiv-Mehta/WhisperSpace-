@@ -58,20 +58,19 @@ whisperspace-final/
 
 ## Deployment
 
-### Render
+### Vercel
 
 1. Push this folder to a single GitHub repo.
 2. Create a MongoDB Atlas database and copy the connection string.
-3. In Render, create a new Web Service from the repo.
-4. Render will detect `render.yaml`.
-5. Set the `MONGODB_URI` environment variable in Render.
-6. Deploy and open the generated URL.
+3. Import the repo into Vercel.
+4. Add `MONGODB_URI` in the Vercel project environment variables.
+5. Deploy and open the generated URL.
 
 ### Recommended production setup
 
 - Host code on GitHub
 - Use MongoDB Atlas for the database
-- Deploy the Node app on Render or Railway
+- Deploy the app on Vercel
 - Keep secrets in environment variables only
 
 ## API endpoints
@@ -86,4 +85,5 @@ whisperspace-final/
 - Whispers are limited to 280 characters.
 - Replies are limited to 200 characters.
 - The wall page includes client-side search for faster browsing.
-- If MongoDB is unavailable, the server will fail fast so deployment issues are obvious.
+- Static assets live in `public/`, which fits Vercel's deployment model.
+- The MongoDB connection is cached for serverless reuse on Vercel.
