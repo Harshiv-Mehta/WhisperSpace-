@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisperspace | Anonymous Stories, Shared Gently</title>
+    <meta
+      name="description"
+      content="Whisperspace is an anonymous sharing space for quiet thoughts, vulnerable moments, and supportive replies."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <span class="brand-mark">W</span>
+          <span>Whisperspace</span>
+        </a>
+        <nav class="site-nav">
+          <a href="/">Share</a>
+          <a href="/whispers">Whisper Wall</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Anonymous. Thoughtful. Human.</p>
+            <h1>Let quiet thoughts land somewhere safe.</h1>
+            <p class="hero-text">
+              Share what you have been holding in. Read what others cannot say out loud. Reply with care,
+              not judgment.
+            </p>
+            <div class="hero-actions">
+              <a class="button-link" href="#share-form">Share a whisper</a>
+              <a class="button-link secondary" href="/whispers">Explore whispers</a>
+            </div>
+          </div>
+          <aside class="hero-panel">
+            <p class="panel-label">Community notes</p>
+            <ul>
+              <li>Anonymous posting with no accounts required</li>
+              <li>Replies stay threaded beneath each whisper</li>
+              <li>Built for simple deployment on one server</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="composer card">
+          <div class="section-heading">
+            <p class="eyebrow">Share</p>
+            <h2>Post your whisper</h2>
+          </div>
+
+          <form id="share-form" class="whisper-form">
+            <label class="sr-only" for="whisper-input">Your whisper</label>
+            <textarea
+              id="whisper-input"
+              name="text"
+              rows="6"
+              maxlength="280"
+              placeholder="Write a thought you have not had a place to say yet..."
+              required
+            ></textarea>
+            <div class="form-row">
+              <p id="char-count" class="meta-text">280 characters left</p>
+              <button type="submit">Send whisper</button>
+            </div>
+            <p id="form-status" class="status-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="split-section">
+          <article class="card">
+            <div class="section-heading">
+              <p class="eyebrow">Why this works</p>
+              <h2>A calm place, not a loud feed</h2>
+            </div>
+            <p>
+              The experience is intentionally simple: one place to write, one place to read, and gentle reply
+              threads that keep the focus on honesty.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="section-heading">
+              <p class="eyebrow">Ground rules</p>
+              <h2>Keep it kind</h2>
+            </div>
+            <p>
+              Share sincerely. Avoid personal data. Reply as if the other person is having a hard day, because
+              they might be.
+            </p>
+          </article>
+        </section>
+
+        <section class="feed-preview">
+          <div class="section-heading">
+            <p class="eyebrow">Latest</p>
+            <h2>Recent whispers</h2>
+          </div>
+          <div id="home-feed" class="whisper-grid"></div>
+          <p id="home-empty" class="empty-state">The wall is quiet right now. Your whisper can be the first one.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

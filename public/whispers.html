@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Wall | Whisperspace</title>
+    <meta
+      name="description"
+      content="Browse the Whisper Wall, read recent anonymous posts, and leave supportive replies."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="wall">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <span class="brand-mark">W</span>
+          <span>Whisperspace</span>
+        </a>
+        <nav class="site-nav">
+          <a href="/">Share</a>
+          <a href="/whispers" aria-current="page">Whisper Wall</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="wall-intro">
+          <div class="section-heading">
+            <p class="eyebrow">Whisper wall</p>
+            <h1>Read what people needed to say</h1>
+          </div>
+          <p class="hero-text">
+            Browse the latest whispers and leave gentle replies. Search is local on this page so the wall feels
+            fast and simple.
+          </p>
+          <div class="wall-toolbar card">
+            <label class="search-label" for="search-input">Search whispers</label>
+            <input id="search-input" type="search" placeholder="Try a word or phrase..." />
+          </div>
+        </section>
+
+        <section class="feed-preview">
+          <div id="wall-feed" class="whisper-grid"></div>
+          <p id="wall-empty" class="empty-state">No whispers matched that search yet.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
